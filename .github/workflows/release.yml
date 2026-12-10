@@ -72,5 +72,7 @@ jobs:
     needs: build_and_release
     if: github.ref_name == 'master' && !inputs.dry-run
     permissions:
-      contents: write
+      contents: read
+      pages: write
+      id-token: write
     uses: ./.github/workflows/publish-docs.yml
