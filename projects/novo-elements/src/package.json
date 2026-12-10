@@ -2,6 +2,10 @@
   "name": "novo-elements",
   "version": "13.9.0",
   "sideEffects": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bullhorn/novo-elements.git"
+  },
   "peerDependencies": {
     "@angular/animations": ">=20",
     "@angular/cdk": ">=20",

@@ -41,9 +41,13 @@ we use the git commit messages to **generate the Angular change log**.
 > [semantic-release](https://github.com/semantic-release/semantic-release), which reads the `<type>`
 > of each commit to decide the next version (see also [RELEASE_PROCESS.md](./RELEASE_PROCESS.md)):
 >
+> * `breaking`, or a `BREAKING CHANGE:` footer &rarr; **major** release
 > * `feat`, `refactor` &rarr; **minor** release
-> * `fix`, `perf`, `chore`, `revert` &rarr; **patch** release
+> * `fix`, `perf`, `chore` &rarr; **patch** release
+> * `revert` &rarr; **patch** release only when the message includes `This reverts commit <sha>`
 > * `docs`, `style`, `test`, `build`, `ci` &rarr; **no release** (change ships with the next release)
+>
+> Don't use `!` (e.g. `feat!:`); it is not recognized and releases nothing.
 >
 > If your change needs to be published, make sure it uses one of the release-triggering types above.
 
@@ -70,6 +74,7 @@ If the commit reverts a previous commit, it should begin with `revert: `, follow
 ### Type
 Must be one of the following:
 
+* **breaking**: A breaking change (major release)
 * **feat**: A new feature
 * **fix**: A bug fix
 * **docs**: Documentation only changes
@@ -78,8 +83,8 @@ Must be one of the following:
 * **refactor**: A code change that neither fixes a bug nor adds a feature
 * **perf**: A code change that improves performance
 * **test**: Adding missing tests or correcting existing tests
-* **build**: Changes that affect the build system or external dependencies (example scopes: gulp, broccoli, npm)
-* **ci**: Changes to our CI configuration files and scripts (example scopes: Travis, Circle, BrowserStack, SauceLabs)
+* **build**: Changes that affect the build system or external dependencies (example scope: npm)
+* **ci**: Changes to our CI configuration files and scripts (example scope: Actions)
 * **chore**: Other changes that don't modify `src` or `test` files
 
 ### Scope
