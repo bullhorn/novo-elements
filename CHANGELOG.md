@@ -1,3 +1,15 @@
+# [13.10.0](https://github.com/bullhorn/novo-elements/compare/v13.9.0...v13.10.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* **Picker:** BH-101052 - Prevent orphaned overlay when picker is destroyed during debounce ([#1959](https://github.com/bullhorn/novo-elements/issues/1959)) ([38f2abe](https://github.com/bullhorn/novo-elements/commit/38f2abe1d8f26466074231c6a651ad7d318a3f1f))
+
+
+### Features
+
+* next ([#1964](https://github.com/bullhorn/novo-elements/issues/1964)) ([9a4fab5](https://github.com/bullhorn/novo-elements/commit/9a4fab5fbb7ac05fe19f20bf46fac5d86012534f))
+
 # [13.9.0](https://github.com/bullhorn/novo-elements/compare/v13.8.1...v13.9.0) (2026-11-20)
 
 
