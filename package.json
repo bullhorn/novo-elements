@@ -126,6 +126,7 @@
     "markdown-it-container": "^4.0.0",
     "markdown-it-task-lists": "^2.1.1",
     "ng-packagr": "20.3.2",
+    "npm": "^11.21.3",
     "npm-watch": "^0.13.0",
     "prettier": "^3.8.1",
     "prettier-plugin-organize-imports": "^4.3.0",

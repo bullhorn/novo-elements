@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
-      contents: write
+      contents: read
     strategy:
       fail-fast: false
     steps:
@@ -18,7 +18,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.ref_name }}
-          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
       - name: Setup NodeJS
         uses: actions/setup-node@v6
         with:
@@ -32,22 +32,32 @@ jobs:
         run: |
           npm run build
           npm run build:demo
-      - name: Create root redirect
+      # Site layout: /docs/ = demo app, / = redirect to it. Each deploy replaces the whole site.
+      - name: Assemble site
         if: github.ref == 'refs/heads/master'
         run: |
-          mkdir -p dist
-          echo '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=/novo-elements/docs/"></head></html>' > dist/index.html
-      - name: Deploy to GitHub Pages (docs)
+          mkdir -p site
+          cp -R docs site/docs
+          echo '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=/novo-elements/docs/"></head></html>' > site/index.html
+      - name: Upload GitHub Pages artifact
         if: github.ref == 'refs/heads/master'
-        uses: peaceiris/actions-gh-pages@v4
+        uses: actions/upload-pages-artifact@v5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./docs
-          destination_dir: docs
-      - name: Deploy root redirect
-        if: github.ref == 'refs/heads/master'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: dist
-          keep_files: true
+          path: site
+  deploy:
+    name: Deploy Docs
+    needs: release_demo
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Official Pages deploy: no branch push, no write token. Repo Pages source must be "GitHub Actions".
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
