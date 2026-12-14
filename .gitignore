@@ -30,7 +30,8 @@ novo-elements.iml
 !.vscode/extensions.json
 
 # misc
-/.claude
+/.claude/*
+!/.claude/skills/
 /.angular/cache
 /.scannerwork
 /.sass-cache
